@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMG AUTO - Mockup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="root">
+    
+    <div id="login-view">
+      <div class="login-card">
+        <h1><strong>DMG AUTO</strong></h1>
+        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem;">Sign in to your account</p>
+        
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" placeholder="andymamaguebaso" id="login-username" />
+        </div>
+        
+        <div class="input-group">
+          <label>Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" placeholder="••••••••" id="login-password" style="padding-right: 3.5rem; width: 100%;" />
+            <button type="button" id="btn-toggle-pwd" onclick="togglePasswordVisibility()" style="position: absolute; right: 0.5rem; background: none; border: none; cursor: pointer; color: #4b5563; font-size: 0.875rem; font-weight: 500; padding: 0.25rem;">Show</button>
+          </div>
+        </div>
+        
+        <button class="btn" style="width: 100%; margin-top: 0.5rem;" onclick="toggleView('dashboard')">Login</button>
+      </div>
+    </div>
+
+    <div id="dashboard-view" class="hidden">
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <strong>DMG AUTO</strong>
+        </div>
+        <div class="sidebar-nav">
+          <div class="nav-item active" onclick="switchTab('companies', this)">Companies List</div>
+          <div class="nav-item" onclick="switchTab('new-company', this)">New Company</div>
+          <div class="nav-item" onclick="switchTab('apis', this)">API Integrations</div>
+          <div class="nav-item" onclick="switchTab('company-types', this)">Business Types & Prompts</div>
+          <div class="nav-item" onclick="switchTab('help', this)">Help / FAQ</div>
+        </div>
+        <div class="logout-btn" onclick="toggleView('login')">
+          Log Out
+        </div>
+      </div>
+
+      <div class="main-content">
+        
+        <div id="tab-companies" class="view-section">
+          <h2>Companies</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Company Name</th>
+                <th>Type</th>
+                <th>AI Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>AutoMax Dealers</td>
+                <td>Dealership</td>
+                <td><span style="color: #10b981;">Active</span></td>
+                <td>
+                  <a href="tab-company-settings.html" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; text-decoration: none; display: inline-block;">Edit</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-new-company" class="view-section hidden">
+          <h2>Add New Company</h2>
+          <div style="max-width: 600px;">
+            <div class="input-group">
+              <label>Company Name</label>
+              <input type="text" placeholder="Enter company name" />
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <div class="input-group" style="flex: 1;">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+1 234 567 8900" />
+              </div>
+              <div class="input-group" style="flex: 1;">
+                <label>Email Address</label>
+                <input type="email" placeholder="contact@company.com" />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Company Info</label>
+              <textarea rows="3" placeholder="Brief description, contact info..."></textarea>
+            </div>
+            
+            <div class="input-group">
+              <label>Business Type</label>
+              <select id="business-type" onchange="handleBusinessTypeChange()">
+                <option value="dealership">Dealership</option>
+                <option value="used_cars">Used Cars</option>
+                <option value="rental">Car Rental</option>
+                <option value="other">Other...</option>
+              </select>
+            </div>
+            
+            <div class="input-group hidden" id="other-type-container">
+              <label>Specify Other Business Type</label>
+              <input type="text" placeholder="Type custom business type" />
+            </div>
+
+            <div class="input-group">
+              <label>Subscription Plan</label>
+              <select id="subscription-plan">
+                <option value="standard">Standard Plan (WhatsApp & Google)</option>
+                <option value="full">Full Plan (WhatsApp, Messenger, Instagram & Google)</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Is this a physical business? (Requires Address)</label>
+              <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                <label style="cursor: pointer;">
+                  <input type="radio" name="physical_toggle" value="no" checked onchange="handlePhysicalToggle(false)" /> No
+                </label>
+                <label style="cursor: pointer;">
+                  <input type="radio" name="physical_toggle" value="yes" onchange="handlePhysicalToggle(true)" /> Yes
+                </label>
+              </div>
+            </div>
+
+            <div id="address-container" class="hidden" style="background: #f9fafb; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border: 1px solid #e5e7eb;">
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Company Physical Address</label>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <button type="button" class="btn btn-secondary" onclick="openAddressModal()">Set Address</button>
+                <span id="address-status" style="font-size: 0.875rem; color: #6b7280;">No address configured</span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Business Hours</label>
+              <button type="button" class="btn" style="background-color: #4b5563; margin-top: 0.25rem;" onclick="toggleHoursConfig()">Set Business Hours 🕒</button>
+            </div>
+
+            <div id="hours-container" class="hidden" style="background: #f9fafb; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 1.5rem; border: 1px solid #e5e7eb;">
+              <label style="display: block; margin-bottom: 0.75rem; font-weight: 600; font-size: 0.875rem;">Days of the week</label>
+              
+              <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" checked style="margin-right: 0.25rem;"> Mon</label>
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" checked style="margin-right: 0.25rem;"> Tue</label>
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" checked style="margin-right: 0.25rem;"> Wed</label>
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" checked style="margin-right: 0.25rem;"> Thu</label>
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" checked style="margin-right: 0.25rem;"> Fri</label>
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" checked style="margin-right: 0.25rem;"> Sat</label>
+                <label style="background: #e5e7eb; padding: 0.35rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer;"><input type="checkbox" style="margin-right: 0.25rem;"> Sun</label>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="input-group" style="margin-bottom: 0;"><label>Monday - Friday</label><input type="text" placeholder="e.g., 09:00 AM - 06:00 PM" /></div>
+                <div class="input-group" style="margin-bottom: 0;"><label>Saturday</label><input type="text" placeholder="e.g., 10:00 AM - 02:00 PM" /></div>
+                <div class="input-group" style="margin-bottom: 0;"><label>Sunday</label><input type="text" placeholder="e.g., Closed" /></div>
+                <div class="input-group" style="margin-bottom: 0;"><label>Holidays / Notes</label><input type="text" placeholder="e.g., Closed on national holidays" /></div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Enable AI Appointment Booking?</label>
+              <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                <label style="cursor: pointer;"><input type="radio" name="appt_toggle" value="no" checked /> No</label>
+                <label style="cursor: pointer;"><input type="radio" name="appt_toggle" value="yes" /> Yes</label>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Enable Inventory Management?</label>
+              <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                <label style="cursor: pointer;"><input type="radio" name="inv_toggle" value="no" checked onchange="handleInventoryToggle(false)" /> No</label>
+                <label style="cursor: pointer;"><input type="radio" name="inv_toggle" value="yes" onchange="handleInventoryToggle(true)" /> Yes</label>
+              </div>
+            </div>
+
+            <div id="inventory-uploads-container" class="hidden" style="background: #f9fafb; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; border: 1px solid #e5e7eb;">
+              <div class="input-group">
+                <label>Upload Excel File (.xlsx)</label>
+                <input type="file" accept=".xlsx, .xls, .csv" />
+              </div>
+              <div class="input-group" style="margin-bottom: 0;">
+                <label>Google Docs Link (Inventory / Extra Data)</label>
+                <input type="url" placeholder="https://docs.google.com/document/d/..." />
+              </div>
+            </div>
+
+            <button class="btn" style="margin-top: 1rem;">Create Company</button>
+          </div>
+        </div>
+
+        <div id="tab-apis" class="view-section hidden">
+          <h2>API Integrations (AI Models)</h2>
+          <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem;">Add and manage API keys for different AI providers.</p>
+          <div style="max-width: 600px; margin-bottom: 2rem;">
+            <div class="input-group">
+              <label>AI Provider Name</label>
+              <input type="text" placeholder="e.g., OpenAI, Anthropic, Gemini..." />
+            </div>
+            <div class="input-group">
+              <label>API Key</label>
+              <input type="password" placeholder="sk-..." />
+            </div>
+            <button class="btn btn-secondary">Add API</button>
+          </div>
+        </div>
+
+        <div id="tab-company-types" class="view-section hidden">
+          <h2>Business Types & Default Prompts</h2>
+          <div style="max-width: 800px;">
+            <div style="background: #f9fafb; padding: 1.5rem; border-radius: 0.5rem; border: 1px solid #e5e7eb; margin-bottom: 2rem;">
+              <h3 style="margin-top: 0;">Add New Business Type</h3>
+              <div class="input-group">
+                <label>Type Name</label>
+                <input type="text" placeholder="e.g., Real Estate..." />
+              </div>
+              <div class="input-group">
+                <label>Default System Prompt</label>
+                <textarea rows="4" placeholder="You are an expert AI assistant specialized in..."></textarea>
+              </div>
+              <button class="btn">Save New Type</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-help" class="view-section hidden">
+          <h2>Help & FAQ</h2>
+          <p>Mockup Help Content.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="address-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center;">
+      <div style="background: #fff; padding: 2rem; border-radius: 0.5rem; width: 100%; max-width: 500px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+        <h3 style="margin-top: 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.5rem;">Enter Physical Address</h3>
+        <div class="input-group" style="margin-top: 1rem;">
+          <label>Full Address</label>
+          <textarea id="modal-address-input" rows="4" placeholder="Street name, number, city, zip code, country..."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn" style="background-color: #ef4444;" onclick="closeAddressModal()">Cancel</button>
+          <button class="btn" onclick="saveAddressModal()">Save Address</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // NUEVA FUNCIONALIDAD: Mostrar/Ocultar Contraseña
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('btn-toggle-pwd');
+      
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        toggleBtn.textContent = 'Hide';
+      } else {
+        pwdInput.type = 'password';
+        toggleBtn.textContent = 'Show';
+      }
+    }
+
+    // Funciones del Dashboard
+    function toggleView(view) {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.add('hidden');
+      if (view === 'login') {
+        document.getElementById('login-view').classList.remove('hidden');
+      } else {
+        document.getElementById('dashboard-view').classList.remove('hidden');
+      }
+    }
+
+    function switchTab(tabId, element) {
+      const tabs = ['companies', 'new-company', 'apis', 'company-types', 'help'];
+      tabs.forEach(id => {
+        const tabEl = document.getElementById('tab-' + id);
+        if(tabEl) tabEl.classList.add('hidden');
+      });
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => item.classList.remove('active'));
+      
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      if (element) element.classList.add('active');
+    }
+
+    function handleBusinessTypeChange() {
+      const select = document.getElementById('business-type');
+      const otherContainer = document.getElementById('other-type-container');
+      if (select.value === 'other') {
+        otherContainer.classList.remove('hidden');
+      } else {
+        otherContainer.classList.add('hidden');
+      }
+    }
+
+    function handleInventoryToggle(show) {
+      const uploadContainer = document.getElementById('inventory-uploads-container');
+      if (show) uploadContainer.classList.remove('hidden');
+      else uploadContainer.classList.add('hidden');
+    }
+
+    function handlePhysicalToggle(isPhysical) {
+      const addressContainer = document.getElementById('address-container');
+      if (isPhysical) addressContainer.classList.remove('hidden');
+      else addressContainer.classList.add('hidden');
+    }
+
+    function toggleHoursConfig() {
+      const hoursContainer = document.getElementById('hours-container');
+      if (hoursContainer.classList.contains('hidden')) {
+        hoursContainer.classList.remove('hidden');
+      } else {
+        hoursContainer.classList.add('hidden');
+      }
+    }
+
+    function openAddressModal() {
+      const modal = document.getElementById('address-modal');
+      modal.style.display = 'flex';
+    }
+
+    function closeAddressModal() {
+      const modal = document.getElementById('address-modal');
+      modal.style.display = 'none';
+    }
+
+    function saveAddressModal() {
+      const addressInput = document.getElementById('modal-address-input').value;
+      const statusSpan = document.getElementById('address-status');
+      if(addressInput.trim() !== "") {
+        statusSpan.textContent = "Address Saved ✓";
+        statusSpan.style.color = "#10b981";
+      } else {
+        statusSpan.textContent = "No address configured";
+        statusSpan.style.color = "#6b7280";
+      }
+      closeAddressModal();
+    }
+
+    if (window.location.search.includes('view=dashboard')) {
+      toggleView('dashboard');
+    }
+  </script>
+</body>
+</html>
